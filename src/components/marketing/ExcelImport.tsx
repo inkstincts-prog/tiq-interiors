@@ -39,6 +39,15 @@ task,Update portfolio on website,Team,Done,`
     setResult(null)
 
     const supabase = createClient()
+    const { data: { session } } = await supabase.auth.getSession()
+    const userId = session?.user.id
+    if (!userId) {
+      setResult({ success: 0, errors: ['You must be signed in to import data.'] })
+      setImporting(false)
+      if (fileRef.current) fileRef.current.value = ''
+      return
+    }
+
     const text = await file.text()
     const lines = text.split('\n').filter(l => l.trim())
 
@@ -55,7 +64,7 @@ task,Update portfolio on website,Team,Done,`
             source: cols[1] || 'Unknown',
             count: parseInt(cols[2]) || 0,
             notes: cols[3] || '',
-            user_id: '00000000-0000-0000-0000-000000000000',
+            user_id: userId,
           })
           if (error) errors.push(`Row ${i + 1}: ${error.message}`)
           else success++
@@ -65,7 +74,7 @@ task,Update portfolio on website,Team,Done,`
             posts_planned: parseInt(cols[2]) || 0,
             posts_done: parseInt(cols[3]) || 0,
             status: (['On Track', 'Behind', 'Ahead'].includes(cols[4]) ? cols[4] : 'On Track'),
-            user_id: '00000000-0000-0000-0000-000000000000',
+            user_id: userId,
           })
           if (error) errors.push(`Row ${i + 1}: ${error.message}`)
           else success++
@@ -74,7 +83,7 @@ task,Update portfolio on website,Team,Done,`
             task_name: cols[1] || 'Untitled Task',
             assigned_to: cols[2] || '',
             status: (['Todo', 'In Progress', 'Done'].includes(cols[3]) ? cols[3] : 'Todo'),
-            user_id: '00000000-0000-0000-0000-000000000000',
+            user_id: userId,
           })
           if (error) errors.push(`Row ${i + 1}: ${error.message}`)
           else success++
