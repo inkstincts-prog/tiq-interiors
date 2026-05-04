@@ -10,8 +10,8 @@ const STATUSES: ProjectStatus[] = ['Enquiry', 'Design', 'Execution', 'Handover']
 
 interface TeamMember { id: string; email: string; name: string; avatar: string }
 
-export default function ProjectDetail({ project, onBack, onUpdate, onDelete, canDelete }: {
-  project: Project; onBack: () => void; onUpdate: () => void; onDelete: () => void; canDelete: boolean
+export default function ProjectDetail({ project, onBack, onUpdate, onDelete }: {
+  project: Project; onBack: () => void; onUpdate: () => void; onDelete: () => void
 }) {
   const [comments, setComments] = useState<Comment[]>([])
   const [newComment, setNewComment] = useState('')
@@ -115,11 +115,9 @@ export default function ProjectDetail({ project, onBack, onUpdate, onDelete, can
     <div className="animate-slide-up">
       <div className="flex items-center justify-between mb-5">
         <button onClick={onBack} className="btn-ghost -ml-1"><ArrowLeft className="w-4 h-4" /> Back to Projects</button>
-        {canDelete && (
-          <button onClick={handleDeleteProject} className="flex items-center gap-2 px-3 py-2 rounded-lg text-red-400 hover:bg-red-400/10 border border-transparent hover:border-red-400/20 text-sm transition-all">
-            <Trash2 className="w-4 h-4" /> Delete Project
-          </button>
-        )}
+        <button onClick={handleDeleteProject} className="flex items-center gap-2 px-3 py-2 rounded-lg text-red-400 hover:bg-red-400/10 border border-transparent hover:border-red-400/20 text-sm transition-all">
+          <Trash2 className="w-4 h-4" /> Delete Project
+        </button>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">

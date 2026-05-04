@@ -5,8 +5,8 @@ import { MapPin, User, Calendar, Trash2 } from 'lucide-react'
 import { format } from 'date-fns'
 import { createClient } from '@/lib/supabase'
 
-export default function ProjectCard({ project, onClick, onDelete, canDelete }: {
-  project: Project; onClick: () => void; onDelete: () => void; canDelete: boolean
+export default function ProjectCard({ project, onClick, onDelete }: {
+  project: Project; onClick: () => void; onDelete: () => void
 }) {
   const supabase = createClient()
 
@@ -31,11 +31,9 @@ export default function ProjectCard({ project, onClick, onDelete, canDelete }: {
         </div>
         <div className="flex items-center gap-2">
           <StatusBadge status={project.status} />
-          {canDelete && (
-            <button onClick={handleDelete} className="opacity-0 group-hover:opacity-100 transition-opacity p-1 hover:text-red-400 text-text-muted rounded" title="Delete project">
-              <Trash2 className="w-3.5 h-3.5" />
-            </button>
-          )}
+          <button onClick={handleDelete} className="opacity-0 group-hover:opacity-100 transition-opacity p-1 hover:text-red-400 text-text-muted rounded" title="Delete project">
+            <Trash2 className="w-3.5 h-3.5" />
+          </button>
         </div>
       </div>
       <div className="space-y-1.5 mt-4">

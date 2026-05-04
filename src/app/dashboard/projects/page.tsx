@@ -7,7 +7,6 @@ import ProjectCard from '@/components/projects/ProjectCard'
 import ProjectModal from '@/components/projects/ProjectModal'
 import ProjectDetail from '@/components/projects/ProjectDetail'
 import { Plus, FolderOpen } from 'lucide-react'
-import { useAccessLevel } from '@/lib/useAccessLevel'
 
 const STATUS_FILTERS = ['All', 'Enquiry', 'Design', 'Execution', 'Handover'] as const
 
@@ -17,7 +16,6 @@ export default function ProjectsPage() {
   const [showModal, setShowModal] = useState(false)
   const [selectedProject, setSelectedProject] = useState<Project | null>(null)
   const [filter, setFilter] = useState<string>('All')
-  const { canDelete } = useAccessLevel()
   const supabase = createClient()
 
   async function fetchProjects() {
@@ -44,7 +42,6 @@ export default function ProjectsPage() {
         onBack={() => { setSelectedProject(null); fetchProjects() }}
         onUpdate={fetchProjects}
         onDelete={() => { setSelectedProject(null); fetchProjects() }}
-        canDelete={canDelete}
       />
     )
   }
@@ -89,7 +86,6 @@ export default function ProjectsPage() {
             <ProjectCard key={project.id} project={project}
               onClick={() => setSelectedProject(project)}
               onDelete={fetchProjects}
-              canDelete={canDelete}
             />
           ))}
         </div>
